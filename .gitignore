@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Database / Secrets
+.env
+*.db
+*.sqlite
+
+# IDEs
+.vscode/
+.idea/
+
+# Caches and local databases
+.pytest_cache/
+qdrant_data/
+test_*_qdrant/
+test_admin_phase1_qdrant/
+test_admin_qdrant/
+test_dbg_qdrant/
+scratch/
+*.lock
+
+# Runtime generated banners and uploads
+backend/app/static/images/banner_ai_*
+backend/app/static/images/banner_upload_*
+
+

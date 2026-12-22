@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrade AI — Financial News & Market Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="public-body">
+
+    <!-- Public Header -->
+    <header class="public-nav">
+        <div class="nav-container">
+            <a href="/" class="brand-logo">
+                <span class="logo-accent">FinTrade</span> AI
+            </a>
+            <nav class="nav-links">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="#featured" class="nav-link">Featured Analysis</a>
+                <a href="#recent" class="nav-link">Recent Publications</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="/login.html" class="btn btn-secondary" style="font-size: 13px; padding: 6px 14px;">Admin Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="public-main-container">
+
+        <!-- HERO FEATURED STORY SECTION -->
+        <section class="hero-section" id="featured">
+            <div class="section-badge">FEATURED STORY</div>
+            <div id="hero-story-container">
+                <!-- Loaded dynamically via JavaScript -->
+                <div class="loading-spinner">Loading latest market analysis...</div>
+            </div>
+        </section>
+
+        <!-- RECENT PUBLISHED BLOGS GRID -->
+        <section class="recent-section" id="recent">
+            <h2 class="section-title">Latest Financial Publications</h2>
+            <div class="articles-grid" id="articles-grid-container">
+                <!-- Loaded dynamically via JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="public-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 FinTrade AI. Autonomous Financial Intelligence & Market Insights.</p>
+            <p class="footer-disclaimer">Disclosures & Market Data sourced from RBI, SEBI, SEC EDGAR, MOSPI, and Marketaux Financial News.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchPublishedArticles();
+        });
+
+        async function fetchPublishedArticles() {
+            try {
+                const response = await fetch("/api/public/published-articles");
+                if (!response.ok) throw new Error("Failed to load published articles");
+                const articles = await response.json();
+                renderPublicHome(articles);
+            } catch (err) {
+                console.error(err);
+                document.getElementById("hero-story-container").innerHTML = `
+                    <div class="empty-state-card">
+                        <h3>No Published Stories Yet</h3>
+                        <p>When the Admin approves and publishes blog posts in the Admin Panel, they will appear here as Featured Hero Stories!</p>
+                        <a href="/login.html" class="btn btn-primary" style="margin-top: 15px;">Go to Admin Panel</a>
+                    </div>
+                `;
+            }
+        }
+
+        function renderPublicHome(articles) {
+            const heroContainer = document.getElementById("hero-story-container");
+            const gridContainer = document.getElementById("articles-grid-container");
+
+            if (!articles || articles.length === 0) {
+                heroContainer.innerHTML = `
+                    <div class="empty-state-card">
+                        <h3>No Published Stories Available</h3>
+                        <p>Admin has not published any blog posts yet. Log in to the Admin Dashboard to generate and publish your first story!</p>
+                        <a href="/login.html" class="btn btn-primary" style="margin-top:15px; display:inline-block;">Open Admin Panel</a>
+                    </div>
+                `;
+                gridContainer.innerHTML = "";
+                return;
+            }
+
+            // Top story is Featured Hero
+            const hero = articles[0];
+            const otherArticles = articles.slice(1);
+
+            // Extract image from content or use banner
+            let heroImage = hero.image_url || extractImageFromMarkdown(hero.content) || "/static/images/default_banner.png";
+            let excerpt = hero.summary || extractExcerpt(hero.content);
+            let formattedDate = new Date(hero.published_at || hero.updated_at || Date.now()).toLocaleDateString('en-US', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+
+            heroContainer.innerHTML = `
+                <div class="hero-card">
+                    <div class="hero-image-wrapper">
+                        <img src="${heroImage}" alt="${hero.title}" class="hero-banner-img" onerror="this.src='https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80'">
+                        <span class="category-pill">${hero.category_name || 'Market Analysis'}</span>
+                    </div>
+                    <div class="hero-content">
+                        <div class="meta-row">
+                            <span>Published on ${formattedDate}</span>
+                            <span>•</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h1 class="hero-title">${hero.title}</h1>
+                        <p class="hero-excerpt">${excerpt}</p>
+                        <a href="/blog.html?slug=${hero.slug}" class="btn btn-primary btn-hero-read">
+                            Read Full Analysis &rarr;
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            // Render remaining grid
+            gridContainer.innerHTML = "";
+            if (otherArticles.length === 0) {
+                gridContainer.innerHTML = `<p style="color:var(--text-secondary); grid-column: span 3; text-align:center;">More market publications will appear here as they are published.</p>`;
+                return;
+            }
+
+            otherArticles.forEach(art => {
+                let fallbackPrompt = encodeURIComponent((art.title || 'Market Analysis') + ' financial vector illustration');
+                let img = art.image_url || extractImageFromMarkdown(art.content) || `https://image.pollinations.ai/prompt/${fallbackPrompt}?width=600&height=350&nologo=true`;
+                let artExcerpt = art.summary || extractExcerpt(art.content);
+                let artDate = new Date(art.published_at || art.updated_at || Date.now()).toLocaleDateString('en-US', {
+                    month: 'short', day: 'numeric', year: 'numeric'
+                });
+
+                const card = document.createElement("div");
+                card.className = "pub-card";
+                card.innerHTML = `
+                    <div class="pub-card-image">
+                        <img src="${img}" alt="${art.title}">
+                    </div>
+                    <div class="pub-card-body">
+                        <span class="pub-card-category">${art.category_name || 'Finance'}</span>
+                        <h3 class="pub-card-title">${art.title}</h3>
+                        <p class="pub-card-excerpt">${artExcerpt.substring(0, 110)}...</p>
+                        <div class="pub-card-footer">
+                            <span>${artDate}</span>
+                            <a href="/blog.html?slug=${art.slug}" class="read-link">Read &rarr;</a>
+                        </div>
+                    </div>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        function extractImageFromMarkdown(mdText) {
+            if (!mdText) return null;
+            const match = mdText.match(/!\[.*?\]\((.*?)\)/);
+            return match ? match[1] : null;
+        }
+
+        function extractExcerpt(mdText) {
+            if (!mdText) return "";
+            // Clean markdown syntax
+            let clean = mdText.replace(/#+\s/g, "")
+                              .replace(/!\[.*?\]\(.*?\)/g, "")
+                              .replace(/\[.*?\]/g, "")
+                              .replace(/\*\*/g, "")
+                              .replace(/---/g, "").trim();
+            return clean.length > 220 ? clean.substring(0, 220) + "..." : clean;
+        }
+    </script>
+</body>
+</html>

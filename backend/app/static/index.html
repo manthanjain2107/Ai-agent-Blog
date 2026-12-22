@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrade AI — Editorial Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=2.1">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-logo">
+                <h1>FinTrade AI</h1>
+            </div>
+            <div class="header-user">
+                <button class="btn btn-secondary" id="run-pipeline-btn" style="margin-right: 12px; font-size: 13px; padding: 6px 12px; height: 32px; display: flex; align-items: center;">Sync News Ingestion</button>
+                <div class="status-badge" style="margin-right: 12px;">
+                    <span class="status-dot"></span>
+                    <span>Editorial Agent Online</span>
+                </div>
+                <button class="btn-logout" id="logout-btn" style="height: 32px;">Log Out</button>
+            </div>
+        </header>
+
+        <!-- Workspace Section -->
+        <div class="dashboard-workspace">
+            <!-- Left stories panel -->
+            <aside class="stories-panel">
+                <div class="stories-header">
+                    <h3>Top Financial Stories</h3>
+                    <div class="view-mode-tabs" style="display: flex; gap: 6px; margin: 8px 0 10px 0;">
+                        <button id="tab-ranked-events" class="tab-toggle active" style="flex: 1; padding: 5px 8px; font-size: 11px; font-weight: 600; border-radius: 4px; border: 1px solid var(--border-color, #2a2e39); background: var(--accent-blue, #2563eb); color: #fff; cursor: pointer;">Ranked Events</button>
+                        <button id="tab-raw-feed" class="tab-toggle" style="flex: 1; padding: 5px 8px; font-size: 11px; font-weight: 500; border-radius: 4px; border: 1px solid var(--border-color, #2a2e39); background: var(--bg-card, #1e222d); color: var(--text-secondary, #94a3b8); cursor: pointer;">Today's Raw Feed</button>
+                    </div>
+                    <div class="filter-bar" id="filters-toolbar">
+                        <select class="filter-select" id="filter-period">
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="all" selected>All Time</option>
+                        </select>
+                        <select class="filter-select" id="filter-category">
+                            <option value="">All Categories</option>
+                            <option value="economy">Economy</option>
+                            <option value="ipo">IPO</option>
+                            <option value="banking">Banking</option>
+                            <option value="earnings">Earnings</option>
+                            <option value="m-and-a">M&A</option>
+                        </select>
+                        <select class="filter-select" id="filter-region">
+                            <option value="">All Regions</option>
+                            <option value="IN">India</option>
+                            <option value="US">United States</option>
+                            <option value="UK">United Kingdom</option>
+                        </select>
+                        <select class="filter-select" id="filter-source">
+                            <option value="">All Sources</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="stories-list" id="stories-container">
+                    <!-- Cards will be populated dynamically -->
+                </div>
+            </aside>
+
+            <!-- Right Workspace Panel -->
+            <main class="workspace-panel" id="workspace-main">
+                <!-- Empty state when no story is selected -->
+                <div class="workspace-empty" id="empty-state">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h3v3H6v-3Z" />
+                    </svg>
+                    <h2>No Event Selected</h2>
+                    <p>Select a ranked top story from the left list to begin research and drafting.</p>
+                </div>
+
+                <!-- Active workspace contents -->
+                <div class="workspace-content" id="active-workspace" style="display: none;">
+                    <div class="workspace-header">
+                        <h2 class="workspace-title" id="active-event-title">---</h2>
+                        <div class="workspace-meta" id="active-event-meta">---</div>
+                    </div>
+
+                    <!-- Navigation tabs -->
+                    <nav class="tab-nav">
+                        <button class="tab-btn active" data-tab="tab-research">Research Context</button>
+                        <button class="tab-btn" data-tab="tab-editor">Blog Editor</button>
+                        <button class="tab-btn" data-tab="tab-factcheck">Fact Checklist</button>
+                    </nav>
+
+                    <div class="tab-panes">
+                        <!-- Tab 1: Research Context -->
+                        <div class="tab-pane active" id="tab-research">
+                            <!-- Warnings / Gaps -->
+                            <div class="warning-card" id="data-gaps-card" style="display: none;">
+                                <div class="warning-icon">⚠</div>
+                                <div class="warning-content" id="data-gaps-container"></div>
+                            </div>
+
+                            <div class="research-grid">
+                                <div class="research-card" style="grid-column: span 2;">
+                                    <h4>Event Facts & Extracted News Intelligence</h4>
+                                    <ul class="facts-list" id="research-what-happened">
+                                        <!-- Populated dynamically -->
+                                    </ul>
+                                </div>
+                                <div class="research-card" style="grid-column: span 2;">
+                                    <h4>Contributing Primary Source Articles</h4>
+                                    <ul class="facts-list" id="research-source-articles">
+                                        <!-- Populated dynamically -->
+                                    </ul>
+                                </div>
+                                <div class="research-card">
+                                    <h4>Comparable Historical Events</h4>
+                                    <ul class="facts-list" id="research-comparables">
+                                        <!-- Populated dynamically -->
+                                    </ul>
+                                </div>
+                                <div class="research-card" id="card-industry-ripple">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                        <h4 style="margin: 0;">Competitor & Industry Ripple Effects</h4>
+                                        <span id="ripple-sector-badge" style="display: none; font-size: 11px; padding: 2px 8px; border-radius: 12px; background: rgba(0, 229, 255, 0.1); color: var(--accent-cyan); border: 1px solid rgba(0, 229, 255, 0.25);"></span>
+                                    </div>
+                                    <div id="industry-ripple-container">
+                                        <!-- Populated dynamically -->
+                                    </div>
+                                </div>
+                                <div class="research-card">
+                                    <h4>Official Disclosures & Fillings</h4>
+                                    <div class="metric-grid" id="research-disclosures">
+                                        <!-- Dynamic yearly boxes -->
+                                    </div>
+                                </div>
+                                <div class="research-card">
+                                    <h4>National Macroeconomic Indicators</h4>
+                                    <div id="research-macro">
+                                        <!-- Dynamic macro rows -->
+                                    </div>
+                                </div>
+                                <div class="research-card" style="grid-column: span 2;">
+                                    <h4>Topic-Specific Previous FinTrade Coverage</h4>
+                                    <ul class="facts-list" id="research-previous">
+                                        <!-- Populated dynamically -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" id="btn-trigger-generation">Generate Blog Draft</button>
+                        </div>
+
+                        <!-- Tab 2: Blog Editor -->
+                        <div class="tab-pane" id="tab-editor">
+                            <div class="editor-header">
+                                <div class="article-status-bar">
+                                    <span class="status-label">Status:</span>
+                                    <span class="article-status-dot active" id="status-draft-dot"></span>
+                                    <span id="article-status-text">Draft</span>
+                                </div>
+                            </div>
+                            <div class="editor-field">
+                                <label for="editor-title">Draft Title</label>
+                                <input type="text" id="editor-title" placeholder="Enter article title...">
+                            </div>
+                            <div class="editor-field">
+                                <label for="editor-body">Article Body</label>
+                                <textarea id="editor-body" placeholder="Write or edit article content here..."></textarea>
+                            </div>
+                            <div class="action-bar">
+                                <div class="left-actions">
+                                    <select class="version-select" id="editor-version-dropdown">
+                                        <option value="">Active (Version 1)</option>
+                                    </select>
+                                    <button class="btn btn-secondary" id="btn-save-draft">Save Changes</button>
+                                    <button class="btn btn-secondary" id="btn-regenerate-draft">Regenerate Draft</button>
+                                </div>
+                                <div class="right-actions">
+                                    <button class="btn btn-secondary" id="btn-reject">Reject</button>
+                                    <button class="btn btn-success" id="btn-approve">Approve</button>
+                                    <button class="btn btn-primary" id="btn-publish" style="display: none;">Publish Story</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: Fact Checklist -->
+                        <div class="tab-pane" id="tab-factcheck">
+                            <h3>Programmatic Claims Verification</h3>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
+                                Each numerical or factual assertion extracted from the draft is programmatically verified against the evidence packet.
+                            </p>
+                            <table class="fact-checklist-table">
+                                <thead>
+                                    <tr>
+                                        <th>Claim Text</th>
+                                        <th>Status</th>
+                                        <th>Fact References / Sources</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fact-check-tbody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Spinner Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-box">
+            <div class="loading-spinner"></div>
+            <h3 id="loading-title">Generating Editorial Blog Draft</h3>
+            <p style="color: var(--text-secondary); font-size: 13px;">Orchestrating LangGraph Research & Reasoning nodes...</p>
+            <div class="loading-steps">
+                <div class="loading-step" id="step-ingest">
+                    <span class="loading-step-status"></span>
+                    <span>Loading Event & Research Packet</span>
+                </div>
+                <div class="loading-step" id="step-analyze">
+                    <span class="loading-step-status"></span>
+                    <span>Analyzing Financial Data Indicators</span>
+                </div>
+                <div class="loading-step" id="step-outline">
+                    <span class="loading-step-status"></span>
+                    <span>Creating Structured JSON Outline</span>
+                </div>
+                <div class="loading-step" id="step-draft">
+                    <span class="loading-step-status"></span>
+                    <span>Writing Blog Post Draft</span>
+                </div>
+                <div class="loading-step" id="step-verify">
+                    <span class="loading-step-status"></span>
+                    <span>Verifying Factual Claims & Compliance</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js?v=3.0"></script>
+</body>
+</html>

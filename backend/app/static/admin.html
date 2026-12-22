@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Editorial Control Desk — FinTrade AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    /* Prose styling */
+    .blog-prose h1, .blog-prose h2, .blog-prose h3 {
+      color: #f8fafc;
+      font-weight: 700;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .blog-prose h1 { font-size: 1.4rem; }
+    .blog-prose h2 { font-size: 1.2rem; border-bottom: 1px solid #334155; padding-bottom: 0.25rem; }
+    .blog-prose h3 { font-size: 1.05rem; }
+    .blog-prose p {
+      margin-bottom: 0.85rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+    }
+    .blog-prose ul, .blog-prose ol {
+      margin-left: 1.25rem;
+      margin-bottom: 0.85rem;
+      color: #cbd5e1;
+    }
+    .blog-prose li { margin-bottom: 0.25rem; }
+    .blog-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.85rem;
+    }
+    .blog-prose th, .blog-prose td {
+      border: 1px solid #334155;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    .blog-prose th {
+      background-color: #1e293b;
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+    .blog-prose blockquote {
+      border-left: 4px solid #6366f1;
+      padding-left: 1rem;
+      margin: 1rem 0;
+      color: #94a3b8;
+      font-style: italic;
+      background: rgba(99, 102, 241, 0.05);
+      border-radius: 0 0.5rem 0.5rem 0;
+      padding: 0.75rem 1rem;
+    }
+    .blog-prose img {
+      border-radius: 0.5rem;
+      max-height: 380px;
+      width: 100%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 1px solid #334155;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- TOP EXECUTIVE NAVBAR -->
+  <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40 transition shadow-lg">
+    <div class="max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand & Status -->
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-indigo-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+          <i class="fa-solid fa-newspaper text-white text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-extrabold tracking-tight text-white">FinTrade <span class="text-indigo-400 font-semibold">Editorial Desk</span></h1>
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+              Admin HQ
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">Autonomous LangGraph Blog Generator & Senior Editorial Review</p>
+        </div>
+      </div>
+
+      <!-- Quick Actions & Stats -->
+      <div class="flex items-center space-x-3">
+        <!-- Live Agent Engine Status -->
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Agent Pipeline Active</span>
+        </div>
+
+        <!-- 1-Click Auto-Generate Top 20 Button -->
+        <button id="btn-autogen" onclick="triggerAutoGenerateTop20()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-xs font-semibold shadow-md shadow-indigo-600/30 transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-bolt-lightning text-amber-300"></i>
+          <span>Auto-Generate Top 20 Drafts</span>
+        </button>
+
+        <!-- Refresh Feeds & Pending -->
+        <button onclick="refreshAll()" title="Refresh Dashboard" class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition border border-slate-800">
+          <i class="fa-solid fa-arrows-rotate"></i>
+        </button>
+
+        <!-- External Nav Links -->
+        <div class="h-5 w-px bg-slate-800 mx-1"></div>
+        <a href="/blog.html" target="_blank" class="px-3 py-1.5 text-xs text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition flex items-center gap-1.5 font-medium border border-slate-800">
+          <i class="fa-solid fa-arrow-up-right-from-square text-slate-500"></i>
+          <span>Live Blog</span>
+        </a>
+        <a href="/" target="_blank" class="px-3 py-1.5 text-xs text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition flex items-center gap-1.5 border border-slate-800">
+          <i class="fa-solid fa-server text-slate-500"></i>
+          <span>Workbench</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NOTIFICATION TOAST CONTAINER -->
+  <div id="toast-container" class="fixed top-20 right-6 z-50 flex flex-col gap-2 max-w-md pointer-events-none"></div>
+
+  <!-- MAIN EDITORIAL WORKSPACE (70/30 SPLIT) -->
+  <main class="flex-1 max-w-[1700px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT COLUMN: GENERATED BLOG REVIEW STAGE (8 COLS) -->
+      <section class="lg:col-span-8 space-y-6">
+        
+        <!-- Review Stage Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-800">
+          <div>
+            <div class="flex items-center gap-3">
+              <h2 class="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+                <i class="fa-solid fa-clipboard-check text-indigo-400"></i>
+                <span>Pending Generated Drafts</span>
+              </h2>
+              <span id="pending-counter" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                0 Drafts
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Review, suggest AI revisions, swap hero banners, or approve live publications.</p>
+          </div>
+
+          <!-- Filter & View Controls -->
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400 font-medium mr-1">Status:</span>
+            <button onclick="filterStatus('all')" id="filter-all" class="px-2.5 py-1 text-xs rounded-md bg-indigo-600 text-white font-semibold transition">All</button>
+            <button onclick="filterStatus('pending_review')" id="filter-pending" class="px-2.5 py-1 text-xs rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Pending Review</button>
+          </div>
+        </div>
+
+        <!-- Drafts Feed Container -->
+        <div id="drafts-feed" class="space-y-6">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-12 text-center text-slate-400">
+            <i class="fa-solid fa-spinner fa-spin text-3xl text-indigo-400 mb-3"></i>
+            <p class="text-sm font-medium">Loading autonomous blog drafts...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: TODAY'S UNWRITTEN BREAKING NEWS (4 COLS) -->
+      <aside class="lg:col-span-4 space-y-4 sticky top-24">
+        
+        <!-- Sidebar Header -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i id="sidebar-icon" class="fa-solid fa-fire text-amber-400"></i>
+              <h3 id="sidebar-title" class="font-bold text-white text-base">Ranked Unwritten Stories</h3>
+            </div>
+            <span id="news-counter" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              0 Stories
+            </span>
+          </div>
+
+          <!-- Dual Mode Toggle (Ranked Events vs Today's Raw Feed) -->
+          <div class="grid grid-cols-2 gap-1 p-1 bg-slate-950/80 border border-slate-800 rounded-xl">
+            <button id="btn-tab-events" onclick="switchSidebarMode('events')" class="py-1.5 px-3 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-md flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-layer-group text-[11px]"></i>
+              <span>Ranked Events</span>
+            </button>
+            <button id="btn-tab-raw" onclick="switchSidebarMode('raw')" class="py-1.5 px-3 rounded-lg text-xs font-bold transition bg-transparent hover:bg-slate-800/80 text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-rss text-[11px]"></i>
+              <span>Today's Raw Feed</span>
+            </button>
+          </div>
+
+          <p id="sidebar-desc" class="text-xs text-slate-400 leading-relaxed">
+            High-impact financial events ingested today. Click <span class="text-indigo-400 font-semibold">⚡ Draft Blog</span> to trigger instant autonomous research & writing.
+          </p>
+
+          <div class="py-1.5 px-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80 text-[11px] text-slate-400 flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+            <span><strong class="text-slate-200">Anti-Repetition Guard:</strong> Generated stories are instantly filtered out.</span>
+          </div>
+        </div>
+
+        <!-- Unwritten News Stream -->
+        <div id="news-stream" class="space-y-3 max-h-[calc(100vh-310px)] overflow-y-auto custom-scrollbar pr-1">
+          <div class="bg-slate-900/60 border border-slate-800/60 rounded-xl p-8 text-center text-slate-500">
+            <i class="fa-solid fa-spinner fa-spin text-2xl text-slate-400 mb-2"></i>
+            <p class="text-xs">Fetching feed...</p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- IMAGE REGENERATION MODAL -->
+  <div id="image-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2.5 text-white font-bold text-base">
+          <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i>
+          <span>Regenerate Hero Banner</span>
+        </div>
+        <button onclick="closeImageModal()" class="text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Specify concrete physical objects or setting details (e.g. <span class="text-indigo-300">"modern corporate boardroom, glass skyscraper skyline, financial chart monitors"</span>). Leave blank to generate a fresh dynamic AI variation automatically.
+      </p>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Custom Visual Subject (Optional)</label>
+        <input id="modal-image-prompt" type="text" placeholder="e.g. stock exchange bell ringing ceremony, trading floor" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+      </div>
+
+      <input type="hidden" id="modal-blog-id">
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="closeImageModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition">
+          Cancel
+        </button>
+        <button id="modal-btn-regen" onclick="submitImageRegeneration()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white shadow-md shadow-indigo-600/30 transition flex items-center gap-2">
+          <i class="fa-solid fa-image"></i>
+          <span>Generate New Image</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    let allBlogs = [];
+    let currentFilter = 'all';
+
+    // Toast Alert Helper
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-circle-info text-indigo-400',
+        warning: 'fa-triangle-exclamation text-amber-400'
+      };
+
+      const borderColors = {
+        success: 'border-emerald-500/30 bg-slate-900/95',
+        error: 'border-rose-500/30 bg-slate-900/95',
+        info: 'border-indigo-500/30 bg-slate-900/95',
+        warning: 'border-amber-500/30 bg-slate-900/95'
+      };
+
+      toast.className = `pointer-events-auto p-4 rounded-xl border ${borderColors[type] || borderColors.info} shadow-xl text-xs text-white flex items-start gap-3 transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.info} text-base mt-0.5"></i>
+        <div class="flex-1 leading-snug">${message}</div>
+      `;
+
+      container.appendChild(toast);
+      
+      // Animate in
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      // Auto dismiss
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4500);
+    }
+
+    // --- 1. Fetch & Render Pending Blogs ---
+
+    async function fetchPendingBlogs() {
+      const feed = document.getElementById('drafts-feed');
+      const counter = document.getElementById('pending-counter');
+      try {
+        const res = await fetch('/api/admin/blogs/pending');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        allBlogs = await res.json();
+
+        counter.textContent = `${allBlogs.length} Draft${allBlogs.length === 1 ? '' : 's'}`;
+        renderBlogs();
+      } catch (err) {
+        feed.innerHTML = `
+          <div class="bg-rose-500/10 border border-rose-500/30 text-rose-300 p-8 rounded-2xl text-center">
+            <i class="fa-solid fa-circle-exclamation text-3xl mb-2 text-rose-400"></i>
+            <h4 class="font-bold text-sm">Failed to load drafts</h4>
+            <p class="text-xs text-rose-400 mt-1">${err.message}</p>
+            <button onclick="fetchPendingBlogs()" class="mt-4 px-3.5 py-1.5 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-semibold">
+              Retry
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function filterStatus(status) {
+      currentFilter = status;
+      document.getElementById('filter-all').className = status === 'all' 
+        ? 'px-2.5 py-1 text-xs rounded-md bg-indigo-600 text-white font-semibold transition' 
+        : 'px-2.5 py-1 text-xs rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition';
+      document.getElementById('filter-pending').className = status === 'pending_review' 
+        ? 'px-2.5 py-1 text-xs rounded-md bg-indigo-600 text-white font-semibold transition' 
+        : 'px-2.5 py-1 text-xs rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition';
+      renderBlogs();
+    }
+
+    function renderBlogs() {
+      const feed = document.getElementById('drafts-feed');
+      const filtered = currentFilter === 'all' ? allBlogs : allBlogs.filter(b => b.status === currentFilter);
+
+      if (filtered.length === 0) {
+        feed.innerHTML = `
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-16 text-center shadow-lg">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+              <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">All Caught Up! Zero Pending Drafts</h3>
+            <p class="text-xs text-slate-400 max-w-md mx-auto mt-2 leading-relaxed">
+              Every financial blog draft has been published or reviewed. Click <strong class="text-indigo-400">Auto-Generate Top 20 Drafts</strong> or pick any story from the sidebar to produce new posts.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = filtered.map(blog => {
+        // Extract hero banner image
+        const imgMatch = (blog.content || '').match(/!\[.*?\]\((.*?)\)/);
+        const heroUrl = blog.hero_image || (imgMatch ? imgMatch[1] : null);
+        
+        // Strip image tag from preview markdown so image is not duplicated
+        const bodyContent = (blog.content || '').replace(/!\[.*?\]\(.*?\)\s*/, '');
+        const renderedHtml = marked.parse(bodyContent);
+
+        return `
+          <article id="blog-card-${blog.id}" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl hover:border-slate-700/80 transition-all duration-200">
+            
+            <!-- Hero Banner & Image Overlay -->
+            ${heroUrl ? `
+              <div class="relative h-56 sm:h-64 w-full bg-slate-950 overflow-hidden group">
+                <img id="blog-banner-img-${blog.id}" src="${heroUrl}" alt="${blog.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80'">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                
+                <div class="absolute top-4 right-4 z-10 flex items-center gap-2">
+                  <button onclick="openBannerStudio(${blog.id})" class="px-3.5 py-1.5 rounded-lg bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs font-semibold backdrop-blur-md border border-indigo-400/40 transition flex items-center gap-1.5 shadow-lg shadow-indigo-600/20 cursor-pointer">
+                    <i class="fa-solid fa-palette text-amber-300"></i>
+                    <span>Banner Studio</span>
+                  </button>
+                  <button onclick="quickAiRegenBanner(${blog.id})" id="btn-quick-regen-${blog.id}" title="Quick AI Regenerate" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold backdrop-blur-md border border-slate-700 transition flex items-center gap-1 shadow-lg cursor-pointer">
+                    <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i>
+                  </button>
+                </div>
+
+                <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between text-xs">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-900/80 backdrop-blur-md border border-slate-700 font-semibold text-slate-200">
+                    <i class="fa-regular fa-image text-slate-400 mr-1"></i> AI Hero Banner
+                  </span>
+                  <span class="text-[11px] text-slate-300/80 bg-slate-900/60 px-2 py-0.5 rounded backdrop-blur-sm">
+                    Version ${blog.version || 1}
+                  </span>
+                </div>
+              </div>
+            ` : `
+              <div class="p-6 pb-0 flex justify-end">
+                <button onclick="openBannerStudio(${blog.id})" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold border border-indigo-500/40 transition flex items-center gap-1.5 cursor-pointer shadow-md">
+                  <i class="fa-solid fa-palette text-amber-300"></i>
+                  <span>Banner Studio</span>
+                </button>
+              </div>
+            `}
+
+            <!-- Card Content Body -->
+            <div class="p-6 sm:p-7 space-y-5">
+              
+              <!-- Badges & Meta -->
+              <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wide bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                    ${blog.category_name || 'Market Analysis'}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md text-xs font-semibold uppercase bg-slate-800 text-slate-300 border border-slate-700">
+                    Status: ${blog.status}
+                  </span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-slate-400 border border-slate-800">
+                    v${blog.version || 1}
+                  </span>
+                </div>
+                <div class="text-xs text-slate-400 flex items-center gap-2">
+                  <i class="fa-regular fa-clock"></i>
+                  <span>${new Date(blog.updated_at || blog.created_at).toLocaleString()}</span>
+                </div>
+              </div>
+
+              <!-- Title & Summary -->
+              <div>
+                <h3 id="title-display-${blog.id}" class="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
+                  ${blog.title}
+                </h3>
+                <input id="title-edit-${blog.id}" type="text" value="${blog.title.replace(/"/g, '&quot;')}" class="hidden w-full bg-slate-950 border border-indigo-500/50 rounded-lg px-3 py-2 text-lg font-bold text-white focus:outline-none">
+                
+                ${blog.summary ? `
+                  <p class="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed italic">
+                    "${blog.summary}"
+                  </p>
+                ` : ''}
+              </div>
+
+              <!-- Content Workspace Tabs (Preview vs Direct Edit) -->
+              <div class="bg-slate-950 border border-slate-800/80 rounded-xl overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/70 border-b border-slate-800/80">
+                  <div class="flex items-center gap-2">
+                    <button onclick="switchViewMode(${blog.id}, 'preview')" id="tab-preview-${blog.id}" class="px-3 py-1 rounded text-xs font-semibold bg-indigo-600 text-white transition">
+                      Rendered Preview
+                    </button>
+                    <button onclick="switchViewMode(${blog.id}, 'edit')" id="tab-edit-${blog.id}" class="px-3 py-1 rounded text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+                      Direct Markdown Edit
+                    </button>
+                  </div>
+                  
+                  <div class="flex items-center gap-2">
+                    <button onclick="saveInlineEdits(${blog.id})" id="btn-save-edit-${blog.id}" class="hidden px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md">
+                      <i class="fa-solid fa-floppy-disk"></i>
+                      <span>Save Edits</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Preview Tab Pane -->
+                <div id="pane-preview-${blog.id}" class="p-6 max-h-[420px] overflow-y-auto custom-scrollbar blog-prose">
+                  ${renderedHtml}
+                </div>
+
+                <!-- Raw Edit Tab Pane -->
+                <div id="pane-edit-${blog.id}" class="hidden p-4">
+                  <textarea id="textarea-content-${blog.id}" class="w-full h-80 bg-slate-900/90 border border-slate-700 rounded-lg p-3.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-indigo-500 custom-scrollbar leading-relaxed" spellcheck="false">${(blog.content || '').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>
+                </div>
+              </div>
+
+              <!-- SENIOR EDITOR REVISION DIRECTIVE BOX -->
+              <div class="p-4 rounded-xl bg-slate-950/80 border border-amber-500/20 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-bold text-amber-300 flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Senior Editor AI Revision Directive</span>
+                  </label>
+                  <span class="text-[11px] text-slate-400">Instruct LangGraph writer</span>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="feedback-input-${blog.id}" type="text" placeholder="e.g. Focus more on domestic vs export margins, expand on regulatory antitrust risk..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                  <button onclick="regenerateWithFeedback(${blog.id})" id="btn-regen-${blog.id}" class="px-4 py-2 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 active:scale-95 text-white font-bold text-xs rounded-lg transition shadow-md flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>Regenerate with Feedback</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- BOTTOM WORKFLOW CONTROLS -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
+                <div class="text-xs text-slate-400">
+                  <span class="font-mono text-slate-400">Slug:</span> <code class="text-indigo-300 font-mono">${blog.slug}</code>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <button onclick="rejectDraft(${blog.id})" class="px-4 py-2 text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 active:scale-95 text-rose-400 border border-rose-500/30 rounded-lg transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                    <span>Reject Draft</span>
+                  </button>
+
+                  <button onclick="approveAndPublish(${blog.id})" class="px-5 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white rounded-lg transition shadow-lg shadow-emerald-600/25 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Approve & Publish Live</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // --- 2. Tab Switch & Inline Editing Handlers ---
+
+    function switchViewMode(blogId, mode) {
+      const tabPreview = document.getElementById(`tab-preview-${blogId}`);
+      const tabEdit = document.getElementById(`tab-edit-${blogId}`);
+      const panePreview = document.getElementById(`pane-preview-${blogId}`);
+      const paneEdit = document.getElementById(`pane-edit-${blogId}`);
+      const btnSave = document.getElementById(`btn-save-edit-${blogId}`);
+      const titleDisplay = document.getElementById(`title-display-${blogId}`);
+      const titleEdit = document.getElementById(`title-edit-${blogId}`);
+
+      if (mode === 'edit') {
+        tabPreview.className = 'px-3 py-1 rounded text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition';
+        tabEdit.className = 'px-3 py-1 rounded text-xs font-semibold bg-indigo-600 text-white transition';
+        panePreview.classList.add('hidden');
+        paneEdit.classList.remove('hidden');
+        btnSave.classList.remove('hidden');
+        titleDisplay.classList.add('hidden');
+        titleEdit.classList.remove('hidden');
+      } else {
+        tabPreview.className = 'px-3 py-1 rounded text-xs font-semibold bg-indigo-600 text-white transition';
+        tabEdit.className = 'px-3 py-1 rounded text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition';
+        panePreview.classList.remove('hidden');
+        paneEdit.classList.add('hidden');
+        btnSave.classList.add('hidden');
+        titleDisplay.classList.remove('hidden');
+        titleEdit.classList.add('hidden');
+
+        // Update preview content in real-time from textarea
+        const updatedMarkdown = document.getElementById(`textarea-content-${blogId}`).value;
+        const cleanBody = updatedMarkdown.replace(/!\[.*?\]\(.*?\)\s*/, '');
+        panePreview.innerHTML = marked.parse(cleanBody);
+        titleDisplay.textContent = titleEdit.value;
+      }
+    }
+
+    async function saveInlineEdits(blogId) {
+      const btn = document.getElementById(`btn-save-edit-${blogId}`);
+      const newTitle = document.getElementById(`title-edit-${blogId}`).value;
+      const newContent = document.getElementById(`textarea-content-${blogId}`).value;
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
+
+      try {
+        const res = await fetch(`/api/admin/blogs/${blogId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: newTitle,
+            content: newContent
+          })
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        showToast(`Blog #${blogId} edits saved as Version ${data.data.version}!`, 'success');
+        
+        // Update local object
+        const blog = allBlogs.find(b => b.id === blogId);
+        if (blog) {
+          blog.title = data.data.title;
+          blog.content = data.data.content;
+          blog.version = data.data.version;
+          blog.updated_at = data.data.updated_at;
+        }
+
+        switchViewMode(blogId, 'preview');
+      } catch (err) {
+        showToast(`Failed to save edits: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Save Edits`;
+      }
+    }
+
+    // --- 3. Human-in-the-Loop Blog Regeneration ---
+
+    async function regenerateWithFeedback(blogId) {
+      const input = document.getElementById(`feedback-input-${blogId}`);
+      const btn = document.getElementById(`btn-regen-${blogId}`);
+      const feedback = input.value.trim();
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Rewriting...`;
+
+      showToast(`Regenerating blog #${blogId} with LangGraph agent...`, 'info');
+
+      try {
+        const res = await fetch(`/api/admin/blogs/${blogId}/regenerate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ admin_feedback: feedback })
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.detail || `HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        showToast(`Draft #${blogId} successfully regenerated with editorial feedback!`, 'success');
+
+        input.value = '';
+        await fetchPendingBlogs();
+      } catch (err) {
+        showToast(`Regeneration failed: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-rotate"></i> Regenerate with Feedback`;
+      }
+    }
+
+    // --- 4. Hero Banner Regeneration ---
+
+    function openImageModal(blogId) {
+      document.getElementById('modal-blog-id').value = blogId;
+      document.getElementById('modal-image-prompt').value = '';
+      document.getElementById('image-modal').classList.remove('hidden');
+    }
+
+    function closeImageModal() {
+      document.getElementById('image-modal').classList.add('hidden');
+    }
+
+    async function submitImageRegeneration() {
+      const blogId = document.getElementById('modal-blog-id').value;
+      const customSubject = document.getElementById('modal-image-prompt').value.trim();
+      const btn = document.getElementById('modal-btn-regen');
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Rendering Banner...`;
+
+      try {
+        const res = await fetch(`/api/admin/blogs/${blogId}/regenerate-image`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ custom_subject: customSubject || null })
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        showToast("Hero banner regenerated successfully!", 'success');
+        closeImageModal();
+        await fetchPendingBlogs();
+      } catch (err) {
+        showToast(`Image generation failed: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-image"></i> Generate New Image`;
+      }
+    }
+
+    // --- 5. Approval & Rejection Handlers ---
+
+    async function approveAndPublish(blogId) {
+      if (!confirm(`Are you sure you want to approve and publish Blog #${blogId} live?`)) return;
+
+      try {
+        const res = await fetch(`/api/admin/blogs/${blogId}/approve`, { method: 'POST' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        showToast(`🎉 Blog published live! Slug: ${data.slug}`, 'success');
+        await fetchPendingBlogs();
+        await fetchUnwrittenNews();
+      } catch (err) {
+        showToast(`Approval failed: ${err.message}`, 'error');
+      }
+    }
+
+    async function rejectDraft(blogId) {
+      if (!confirm(`Are you sure you want to reject and archive Blog #${blogId}?`)) return;
+
+      try {
+        const res = await fetch(`/api/admin/blogs/${blogId}/reject`, { method: 'POST' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        
+        showToast(`Blog #${blogId} marked as rejected.`, 'info');
+        await fetchPendingBlogs();
+      } catch (err) {
+        showToast(`Rejection failed: ${err.message}`, 'error');
+      }
+    }
+
+    // --- 6. 1-Click Top 20 Batch Generation ---
+
+    async function triggerAutoGenerateTop20() {
+      const btn = document.getElementById('btn-autogen');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-amber-300"></i> Dispatching Batch...`;
+
+      try {
+        const res = await fetch('/api/admin/pipeline/auto-generate-top20', { method: 'POST' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        showToast("🚀 Top 20 Autonomous Pipeline triggered in the background! Drafts will appear automatically.", 'success');
+        
+        // Poll for newly created drafts every 6 seconds for 1 minute
+        let pollCount = 0;
+        const pollInterval = setInterval(() => {
+          pollCount++;
+          fetchPendingBlogs();
+          fetchUnwrittenNews();
+          if (pollCount >= 10) clearInterval(pollInterval);
+        }, 6000);
+
+      } catch (err) {
+        showToast(`Failed to trigger batch pipeline: ${err.message}`, 'error');
+      } finally {
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-bolt-lightning text-amber-300"></i> Auto-Generate Top 20 Drafts`;
+        }, 3000);
+      }
+    }
+
+    // --- 7. Sidebar: Dual-Mode News Stream (Ranked Events vs Today's Raw Feed) ---
+
+    let currentSidebarMode = 'events';
+
+    function formatDateTime(isoStr) {
+      if (!isoStr) return null;
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return null;
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) 
+           + ' • ' 
+           + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function switchSidebarMode(mode) {
+      currentSidebarMode = mode;
+      const btnEvents = document.getElementById('btn-tab-events');
+      const btnRaw = document.getElementById('btn-tab-raw');
+      const title = document.getElementById('sidebar-title');
+      const icon = document.getElementById('sidebar-icon');
+      const desc = document.getElementById('sidebar-desc');
+
+      if (mode === 'events') {
+        btnEvents.className = 'py-1.5 px-3 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-md flex items-center justify-center gap-1.5 cursor-pointer';
+        btnRaw.className = 'py-1.5 px-3 rounded-lg text-xs font-bold transition bg-transparent hover:bg-slate-800/80 text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5 cursor-pointer';
+        title.textContent = 'Ranked Unwritten Stories';
+        icon.className = 'fa-solid fa-fire text-amber-400';
+        desc.innerHTML = `High-impact financial events ingested today. Click <span class="text-indigo-400 font-semibold">⚡ Draft Blog</span> to trigger instant autonomous research & writing.`;
+        fetchUnwrittenNews();
+      } else {
+        btnEvents.className = 'py-1.5 px-3 rounded-lg text-xs font-bold transition bg-transparent hover:bg-slate-800/80 text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5 cursor-pointer';
+        btnRaw.className = 'py-1.5 px-3 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-md flex items-center justify-center gap-1.5 cursor-pointer';
+        title.textContent = "Today's Raw Feed";
+        icon.className = 'fa-solid fa-rss text-indigo-400';
+        desc.innerHTML = `Raw articles ingested today from active financial wires. Click <span class="text-indigo-400 font-semibold">⚡ Draft Blog</span> to generate directly from any story.`;
+        fetchRawTodayArticles();
+      }
+    }
+
+    async function loadCurrentSidebarData() {
+      if (currentSidebarMode === 'events') {
+        await fetchUnwrittenNews();
+      } else {
+        await fetchRawTodayArticles();
+      }
+    }
+
+    // A) Ranked Clustered Events Feed
+    async function fetchUnwrittenNews() {
+      const stream = document.getElementById('news-stream');
+      const counter = document.getElementById('news-counter');
+
+      try {
+        const res = await fetch('/api/news/top?limit=30');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const events = await res.json();
+
+        counter.textContent = `${events.length} Stor${events.length === 1 ? 'y' : 'ies'}`;
+
+        if (!events || events.length === 0) {
+          stream.innerHTML = `
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-8 text-center text-slate-500">
+              <i class="fa-solid fa-check-double text-2xl text-emerald-400 mb-2"></i>
+              <p class="text-xs font-semibold text-slate-300">All Stories Covered!</p>
+              <p class="text-[11px] text-slate-400 mt-1">No unwritten high-impact events remaining for today.</p>
+            </div>
+          `;
+          return;
+        }
+
+        stream.innerHTML = events.map(ev => {
+          const pubTime = formatDateTime(ev.published_at || ev.event_time);
+          const ingestedTime = formatDateTime(ev.collected_at || ev.latest_update);
+
+          return `
+            <div class="bg-slate-900/90 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-150 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                  ${ev.event_type || 'FINANCIAL'}
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                  🔥 ${ev.importance_score || 0}
+                </span>
+              </div>
+
+              <!-- Full Headline (Not Cut Off) -->
+              <h4 class="text-xs sm:text-sm font-bold text-slate-100 leading-snug break-words">
+                ${ev.title}
+              </h4>
+
+              <!-- Published & Ingested Timestamps -->
+              <div class="text-[11px] space-y-1 pt-2 border-t border-slate-800/70 font-sans">
+                ${pubTime ? `
+                  <div class="flex items-center gap-1.5 text-slate-400">
+                    <span>📰 <strong>Published:</strong></span>
+                    <span class="text-slate-200 font-medium">${pubTime}</span>
+                  </div>
+                ` : ''}
+                ${ingestedTime ? `
+                  <div class="flex items-center gap-1.5 text-slate-400">
+                    <span>⚡ <strong>Ingested:</strong></span>
+                    <span class="text-slate-300">${ingestedTime}</span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800/60">
+                <span>${ev.source_count || 1} source${(ev.source_count || 1) === 1 ? '' : 's'}</span>
+                
+                <button onclick="generateSingleBlog(${ev.event_id}, this)" class="px-3 py-1 rounded-md bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-bold text-xs transition flex items-center gap-1.5 shadow cursor-pointer">
+                  <i class="fa-solid fa-bolt text-amber-300"></i>
+                  <span>Draft Blog</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      } catch (err) {
+        stream.innerHTML = `
+          <div class="bg-rose-500/10 border border-rose-500/30 text-rose-300 p-4 rounded-xl text-center text-xs">
+            Failed to load events feed: ${err.message}
+          </div>
+        `;
+      }
+    }
+
+    // B) Today's Raw Feed (Individual Dispatches)
+    async function fetchRawTodayArticles() {
+      const stream = document.getElementById('news-stream');
+      const counter = document.getElementById('news-counter');
+
+      try {
+        const res = await fetch('/api/news/raw-today?limit=50');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const articles = await res.json();
+
+        counter.textContent = `${articles.length} Article${articles.length === 1 ? '' : 's'}`;
+
+        if (!articles || articles.length === 0) {
+          stream.innerHTML = `
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-8 text-center text-slate-500">
+              <i class="fa-solid fa-check-double text-2xl text-emerald-400 mb-2"></i>
+              <p class="text-xs font-semibold text-slate-300">All Raw Articles Processed!</p>
+              <p class="text-[11px] text-slate-400 mt-1">No unwritten raw dispatches remaining in the active window.</p>
+            </div>
+          `;
+          return;
+        }
+
+        stream.innerHTML = articles.map(art => {
+          const pubTime = formatDateTime(art.published_at);
+          const ingestedTime = formatDateTime(art.collected_at);
+
+          // Tier badge styling matching screenshot
+          let tierClass = "bg-amber-500/10 text-amber-400 border-amber-500/30";
+          if (art.criticality_tier === 'CRITICAL') {
+            tierClass = "bg-rose-500/10 text-rose-400 border-rose-500/30";
+          } else if (art.criticality_tier === 'HIGH') {
+            tierClass = "bg-orange-500/10 text-orange-400 border-orange-500/30";
+          } else if (art.criticality_tier === 'LOW') {
+            tierClass = "bg-slate-700/30 text-slate-400 border-slate-700";
+          }
+
+          return `
+            <div class="bg-slate-900/90 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-150 space-y-3">
+              
+              <!-- Tier & Source Header -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${tierClass}">
+                  ${art.criticality_tier || 'MEDIUM'} • ${art.importance_score || 50}
+                </span>
+                <span class="text-[11px] text-slate-400 font-medium truncate max-w-[180px]" title="${art.source_name}">
+                  ${art.source_name}
+                </span>
+              </div>
+
+              <!-- Full Headline (Not Cut Off) -->
+              <h4 class="text-xs sm:text-sm font-bold text-slate-100 leading-snug break-words">
+                ${art.title}
+              </h4>
+
+              <!-- Status & Linking Pill -->
+              <div class="flex items-center justify-between text-[10.5px] text-slate-400">
+                <span class="font-semibold uppercase tracking-wider text-slate-400">
+                  ${art.status || 'COLLECTED'}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-slate-400">${art.event_id ? `Event #${art.event_id}` : 'Unclustered'}</span>
+                  ${art.url ? `<a href="${art.url}" target="_blank" class="text-slate-400 hover:text-indigo-400 transition" title="Open source article">🔗</a>` : ''}
+                </div>
+              </div>
+
+              <!-- Published & Ingested Timestamps -->
+              <div class="text-[11px] space-y-1 pt-2 border-t border-slate-800/70 font-sans">
+                ${pubTime ? `
+                  <div class="flex items-center gap-1.5 text-slate-400">
+                    <span>🗓️ <strong>Published:</strong></span>
+                    <span class="text-slate-200 font-medium">${pubTime}</span>
+                  </div>
+                ` : ''}
+                ${ingestedTime ? `
+                  <div class="flex items-center gap-1.5 text-slate-400">
+                    <span>⚡ <strong>Ingested:</strong></span>
+                    <span class="text-slate-300">${ingestedTime}</span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Action Bar -->
+              <div class="flex items-center justify-end pt-2 border-t border-slate-800/60">
+                <button onclick="generateFromRawArticle(${art.id}, ${art.event_id || 'null'}, this)" class="px-3 py-1 rounded-md bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-bold text-xs transition flex items-center gap-1.5 shadow cursor-pointer">
+                  <i class="fa-solid fa-bolt text-amber-300"></i>
+                  <span>Draft Blog</span>
+                </button>
+              </div>
+
+            </div>
+          `;
+        }).join('');
+
+      } catch (err) {
+        stream.innerHTML = `
+          <div class="bg-rose-500/10 border border-rose-500/30 text-rose-300 p-4 rounded-xl text-center text-xs">
+            Failed to load raw feed: ${err.message}
+          </div>
+        `;
+      }
+    }
+
+    // Draft Generation from a Raw Article
+    async function generateFromRawArticle(articleId, eventId, buttonElement) {
+      buttonElement.disabled = true;
+      const originalText = buttonElement.innerHTML;
+      buttonElement.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Linking...`;
+
+      try {
+        let targetEventId = eventId;
+        if (!targetEventId) {
+          showToast(`Clustering article #${articleId} into event...`, 'info');
+          const linkRes = await fetch(`/api/news/articles/${articleId}/ensure-event`, { method: 'POST' });
+          if (!linkRes.ok) throw new Error(`Failed to cluster article: HTTP ${linkRes.status}`);
+          const linkData = await linkRes.json();
+          targetEventId = linkData.event_id;
+        }
+
+        buttonElement.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Writing...`;
+        showToast(`Agent initiated research for Event #${targetEventId}...`, 'info');
+
+        const blogRes = await fetch(`/api/news/events/${targetEventId}/blog`, { method: 'POST' });
+        if (!blogRes.ok) throw new Error(`Draft generation failed: HTTP ${blogRes.status}`);
+        const blogData = await blogRes.json();
+
+        if (blogData.status === 'already_exists') {
+          showToast(`Blog already exists: ${blogData.slug}`, 'warning');
+        } else {
+          showToast(`✅ Successfully generated draft for "${blogData.title || 'Article'}"!`, 'success');
+        }
+
+        // Refresh both views immediately
+        await fetchPendingBlogs();
+        await loadCurrentSidebarData();
+
+      } catch (err) {
+        showToast(`Draft generation failed: ${err.message}`, 'error');
+        buttonElement.disabled = false;
+        buttonElement.innerHTML = originalText;
+      }
+    }
+
+    // Draft Generation from a Clustered Event
+    async function generateSingleBlog(eventId, buttonElement) {
+      buttonElement.disabled = true;
+      const originalText = buttonElement.innerHTML;
+      buttonElement.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Writing...`;
+
+      showToast(`Agent initiated deep research for Event #${eventId}...`, 'info');
+
+      try {
+        const res = await fetch(`/api/news/events/${eventId}/blog`, { method: 'POST' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (data.status === 'already_exists') {
+          showToast(`Blog already exists: ${data.slug}`, 'warning');
+        } else {
+          showToast(`✅ Successfully generated draft for "${data.title || 'Event'}"!`, 'success');
+        }
+
+        // Refresh both views immediately
+        await fetchPendingBlogs();
+        await loadCurrentSidebarData();
+
+      } catch (err) {
+        showToast(`Draft generation failed: ${err.message}`, 'error');
+        buttonElement.disabled = false;
+        buttonElement.innerHTML = originalText;
+      }
+    }
+
+    // Refresh All Data
+    function refreshAll() {
+      fetchPendingBlogs();
+      loadCurrentSidebarData();
+      showToast("Refreshed dashboard feeds", 'info');
+    }
+
+    // --- BANNER STUDIO LOGIC (APPROACH 4 + 1) ---
+    let currentStudioBlogId = null;
+
+    const PRESET_IMAGE_MAP = {
+      'IPO': 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80',
+      'CERAMIC_TILES': 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80',
+      'MANUFACTURING': 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80',
+      'BANKING': 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&q=80',
+      'TECH': 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80',
+      'CORPORATE': 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80'
+    };
+
+    function openBannerStudio(blogId) {
+      currentStudioBlogId = blogId;
+      const blog = allBlogs.find(b => b.id === blogId);
+      if (!blog) return;
+
+      const imgMatch = (blog.content || '').match(/!\[.*?\]\((.*?)\)/);
+      const currentUrl = blog.hero_image || (imgMatch ? imgMatch[1] : 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80');
+
+      document.getElementById('studio-blog-id-badge').innerText = `Blog #${blogId}`;
+      document.getElementById('studio-blog-title').innerText = blog.title;
+      document.getElementById('studio-preview-img').src = currentUrl;
+
+      // Smart prefill for custom prompt
+      const titleLower = blog.title.toLowerCase();
+      let defaultPrompt = `High quality editorial photo for: ${blog.title}`;
+      if (titleLower.includes('tile') || titleLower.includes('granito') || titleLower.includes('ceramic')) {
+        defaultPrompt = "Modern architectural ceramic tiles showroom, factory manufacturing precision, clean photorealistic";
+      } else if (titleLower.includes('ipo') || titleLower.includes('listing')) {
+        defaultPrompt = "Stock exchange listing bell ringing ceremony, corporate documents, financial tickers, editorial photo";
+      } else if (titleLower.includes('bank') || titleLower.includes('strike')) {
+        defaultPrompt = "Central bank neoclassical headquarters facade, banking hall, official documents, high quality editorial photo";
+      } else if (titleLower.includes('chip') || titleLower.includes('semiconductor')) {
+        defaultPrompt = "Silicon semiconductor microchip wafer, cleanroom datacenter, photorealistic 8k";
+      }
+      document.getElementById('studio-prompt-input').value = defaultPrompt;
+      document.getElementById('studio-url-input').value = '';
+      document.getElementById('studio-file-input').value = '';
+      document.getElementById('studio-file-label').innerText = 'Click to choose image file (PNG, JPG, WEBP)';
+      document.getElementById('btn-studio-upload').disabled = true;
+
+      switchStudioTab('ai');
+
+      const modal = document.getElementById('banner-studio-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBannerStudio() {
+      const modal = document.getElementById('banner-studio-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      currentStudioBlogId = null;
+    }
+
+    function switchStudioTab(tab) {
+      const tabs = ['ai', 'url', 'upload', 'presets'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const pane = document.getElementById(`pane-studio-${t}`);
+        if (t === tab) {
+          btn.className = 'flex-1 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white transition flex items-center justify-center gap-1.5 cursor-pointer shadow-sm';
+          pane.classList.remove('hidden');
+        } else {
+          btn.className = 'flex-1 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5 cursor-pointer';
+          pane.classList.add('hidden');
+        }
+      });
+    }
+
+    function updateLiveBanner(blogId, newImageUrl) {
+      // Update preview inside modal
+      document.getElementById('studio-preview-img').src = newImageUrl;
+      // Update card banner in DOM
+      const cardImg = document.getElementById(`blog-banner-img-${blogId}`);
+      if (cardImg) {
+        cardImg.src = newImageUrl;
+      }
+      // Update in memory cache
+      const blog = allBlogs.find(b => b.id === blogId);
+      if (blog) {
+        blog.hero_image = newImageUrl;
+        if (blog.content) {
+          if (blog.content.match(/!\[.*?\]\(.*?\)/)) {
+            blog.content = blog.content.replace(/!\[.*?\]\(.*?\)/, `![${blog.title}](${newImageUrl})`);
+          } else {
+            blog.content = `![${blog.title}](${newImageUrl})\n\n${blog.content}`;
+          }
+        }
+      }
+    }
+
+    // Quick AI Regenerate from Card
+    async function quickAiRegenBanner(blogId) {
+      const btn = document.getElementById(`btn-quick-regen-${blogId}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-indigo-400"></i>`;
+      }
+      showToast("Regenerating AI banner...", 'info');
+      try {
+        const res = await fetch(`/api/admin/blogs/${blogId}/regenerate-image`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        updateLiveBanner(blogId, data.image_url);
+        showToast("✅ AI Banner refreshed successfully!", 'success');
+      } catch (err) {
+        showToast(`Banner refresh failed: ${err.message}`, 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i>`;
+        }
+      }
+    }
+
+    // Studio: Generate with Custom Prompt
+    async function studioGenerateWithPrompt() {
+      if (!currentStudioBlogId) return;
+      const prompt = document.getElementById('studio-prompt-input').value.trim();
+      const btn = document.getElementById('btn-studio-generate');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating...`;
+
+      showToast("Generating banner with AI prompt...", 'info');
+
+      try {
+        const res = await fetch(`/api/admin/blogs/${currentStudioBlogId}/regenerate-image`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ custom_subject: prompt })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        updateLiveBanner(currentStudioBlogId, data.image_url);
+        showToast("✅ Banner generated & applied!", 'success');
+      } catch (err) {
+        showToast(`Failed: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Generate with Prompt</span>`;
+      }
+    }
+
+    // Studio: Apply Direct Image URL
+    async function studioApplyUrl() {
+      if (!currentStudioBlogId) return;
+      const url = document.getElementById('studio-url-input').value.trim();
+      if (!url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('/static/')) {
+        showToast("Please enter a valid HTTP/HTTPS image URL", 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btn-studio-apply-url');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+
+      try {
+        const res = await fetch(`/api/admin/blogs/${currentStudioBlogId}/regenerate-image`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ custom_image_url: url })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        updateLiveBanner(currentStudioBlogId, data.image_url);
+        showToast("✅ Custom image URL applied as banner!", 'success');
+      } catch (err) {
+        showToast(`Failed: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> <span>Apply URL</span>`;
+      }
+    }
+
+    // Studio: Preview selected file
+    function previewSelectedFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (file) {
+        document.getElementById('studio-file-label').innerText = `Selected: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+        document.getElementById('btn-studio-upload').disabled = false;
+      }
+    }
+
+    // Studio: Upload File Endpoint
+    async function studioUploadFile() {
+      if (!currentStudioBlogId) return;
+      const fileInput = document.getElementById('studio-file-input');
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) {
+        showToast("Please select an image file first", 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btn-studio-upload');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Uploading...`;
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const res = await fetch(`/api/admin/blogs/${currentStudioBlogId}/upload-banner`, {
+          method: 'POST',
+          body: formData
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        updateLiveBanner(currentStudioBlogId, data.image_url);
+        showToast("✅ File uploaded and applied as hero banner!", 'success');
+      } catch (err) {
+        showToast(`Upload failed: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-upload"></i> <span>Upload & Set Banner</span>`;
+      }
+    }
+
+    // Studio: Apply Sector Preset
+    async function studioApplyPreset(presetKey) {
+      if (!currentStudioBlogId) return;
+      const url = PRESET_IMAGE_MAP[presetKey];
+      if (!url) return;
+
+      showToast(`Applying ${presetKey.replace('_', ' ')} preset...`, 'info');
+      try {
+        const res = await fetch(`/api/admin/blogs/${currentStudioBlogId}/regenerate-image`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ custom_image_url: url })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        updateLiveBanner(currentStudioBlogId, data.image_url);
+        showToast(`✅ ${presetKey.replace('_', ' ')} banner preset applied!`, 'success');
+      } catch (err) {
+        showToast(`Preset failed: ${err.message}`, 'error');
+      }
+    }
+
+    // --- 10. Autonomous Pipeline On-Visit & 30-Min Auto-Pilot Hook ---
+    async function checkAutoSyncPipeline(force = false) {
+      try {
+        const res = await fetch(`/api/admin/pipeline/auto-sync-check${force ? '?force=true' : ''}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        
+        if (data.triggered) {
+          showToast("🚀 Auto-Pilot Active: Fetching latest RSS wires & drafting Top 20 blogs in background...", "info");
+          
+          // Poll for incoming drafts and ranked events every 6s for 2 minutes
+          let pollCount = 0;
+          const pollTimer = setInterval(() => {
+            pollCount++;
+            fetchPendingBlogs();
+            loadCurrentSidebarData();
+            if (pollCount >= 20) clearInterval(pollTimer);
+          }, 6000);
+        } else if (data.status === "already_running") {
+          console.log("[Auto-Sync] Pipeline is currently executing in background.");
+        }
+      } catch (err) {
+        console.warn("Auto-sync check notice:", err);
+      }
+    }
+
+    // Initial Dashboard Load
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchPendingBlogs();
+      loadCurrentSidebarData();
+
+      // Autonomous on-visit hook (starts fresh ingestion + drafting if > 30m since last sync)
+      checkAutoSyncPipeline();
+
+      // Auto-trigger interval every 30 minutes while admin page remains active
+      setInterval(() => {
+        checkAutoSyncPipeline();
+      }, 30 * 60 * 1000);
+    });
+  </script>
+
+  <!-- BANNER STUDIO MODAL (APPROACH 4) -->
+  <div id="banner-studio-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/40">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 text-white flex items-center justify-center shadow-lg shadow-indigo-600/30">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>Banner Studio & Visual Control</span>
+              <span id="studio-blog-id-badge" class="px-2 py-0.5 rounded text-[11px] font-mono bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Blog #</span>
+            </h3>
+            <p id="studio-blog-title" class="text-xs text-slate-400 truncate max-w-md mt-0.5"></p>
+          </div>
+        </div>
+        <button onclick="closeBannerStudio()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Current Banner Preview -->
+      <div class="p-5 pb-0">
+        <div class="relative h-44 w-full bg-slate-950 rounded-xl overflow-hidden border border-slate-800 group">
+          <img id="studio-preview-img" src="" alt="Banner Preview" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+          <div class="absolute bottom-2.5 left-3 text-[11px] text-slate-300 bg-slate-900/80 backdrop-blur-sm px-2.5 py-1 rounded border border-slate-700/80 flex items-center gap-1.5">
+            <i class="fa-solid fa-eye text-indigo-400"></i>
+            <span>Active Live Preview</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="px-5 pt-4">
+        <div class="flex items-center gap-1.5 p-1 bg-slate-950 rounded-xl border border-slate-800 text-xs">
+          <button id="tab-btn-ai" onclick="switchStudioTab('ai')" class="flex-1 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+            <span>AI Prompt</span>
+          </button>
+          <button id="tab-btn-url" onclick="switchStudioTab('url')" class="flex-1 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-link"></i>
+            <span>Direct URL</span>
+          </button>
+          <button id="tab-btn-upload" onclick="switchStudioTab('upload')" class="flex-1 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-upload"></i>
+            <span>File Upload</span>
+          </button>
+          <button id="tab-btn-presets" onclick="switchStudioTab('presets')" class="flex-1 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <span>Sector Presets</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content Panes -->
+      <div class="p-5 overflow-y-auto space-y-4">
+
+        <!-- TAB 1: AI PROMPT -->
+        <div id="pane-studio-ai" class="space-y-3">
+          <label class="text-xs font-semibold text-slate-300 block">
+            Custom Visual Concepts / Prompt:
+          </label>
+          <textarea id="studio-prompt-input" rows="3" placeholder="Describe the physical subjects for AI image generation (e.g. Modern ceramic tile manufacturing plant and architectural showroom, photorealistic, 8k resolution)..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-400 resize-none"></textarea>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">Multi-attempt AI engine (Flux / Photorealistic)</span>
+            <button onclick="studioGenerateWithPrompt()" id="btn-studio-generate" class="px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 active:scale-95 text-white font-bold text-xs rounded-xl transition shadow-lg shadow-indigo-600/25 flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Generate with Prompt</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: DIRECT URL -->
+        <div id="pane-studio-url" class="space-y-3 hidden">
+          <label class="text-xs font-semibold text-slate-300 block">
+            Paste Direct Image URL (Unsplash, Press Release, Company Wire):
+          </label>
+          <div class="flex gap-2">
+            <input id="studio-url-input" type="url" placeholder="https://images.unsplash.com/photo-... or https://example.com/press.jpg" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-400">
+            <button onclick="studioApplyUrl()" id="btn-studio-apply-url" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-bold text-xs rounded-xl transition shadow-md flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+              <i class="fa-solid fa-check"></i>
+              <span>Apply URL</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400">The image will be directly embedded as the hero banner of this blog draft.</p>
+        </div>
+
+        <!-- TAB 3: FILE UPLOAD -->
+        <div id="pane-studio-upload" class="space-y-3 hidden">
+          <label class="text-xs font-semibold text-slate-300 block">
+            Upload Image from your Device:
+          </label>
+          <div class="border-2 border-dashed border-slate-700 hover:border-indigo-500/60 rounded-xl p-5 text-center bg-slate-950/50 transition">
+            <input id="studio-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/jpg" class="hidden" onchange="previewSelectedFile(event)">
+            <label for="studio-file-input" class="cursor-pointer block space-y-2">
+              <i class="fa-solid fa-cloud-arrow-up text-3xl text-indigo-400"></i>
+              <div class="text-xs font-semibold text-slate-200" id="studio-file-label">Click to choose image file (PNG, JPG, WEBP)</div>
+              <div class="text-[11px] text-slate-500">Max recommended: 10MB</div>
+            </label>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="studioUploadFile()" id="btn-studio-upload" disabled class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed active:scale-95 text-white font-bold text-xs rounded-xl transition shadow-md flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-upload"></i>
+              <span>Upload & Set Banner</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 4: SECTOR PRESETS -->
+        <div id="pane-studio-presets" class="space-y-3 hidden">
+          <label class="text-xs font-semibold text-slate-300 block">
+            Quick 1-Click Sector Presets (Curated High-Res Editorial Photography):
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="studioApplyPreset('IPO')" class="p-3 bg-slate-950 hover:bg-indigo-600/20 border border-slate-800 hover:border-indigo-500/40 rounded-xl text-left transition flex items-center gap-3 cursor-pointer group">
+              <span class="text-xl">🔔</span>
+              <div>
+                <div class="text-xs font-bold text-white group-hover:text-indigo-300">IPO & Listing Ceremony</div>
+                <div class="text-[10px] text-slate-400">Stock exchange floor & bell ringing</div>
+              </div>
+            </button>
+
+            <button onclick="studioApplyPreset('CERAMIC_TILES')" class="p-3 bg-slate-950 hover:bg-indigo-600/20 border border-slate-800 hover:border-indigo-500/40 rounded-xl text-left transition flex items-center gap-3 cursor-pointer group">
+              <span class="text-xl">🏛️</span>
+              <div>
+                <div class="text-xs font-bold text-white group-hover:text-indigo-300">Ceramics & Building Materials</div>
+                <div class="text-[10px] text-slate-400">Modern interior architectural tiles</div>
+              </div>
+            </button>
+
+            <button onclick="studioApplyPreset('MANUFACTURING')" class="p-3 bg-slate-950 hover:bg-indigo-600/20 border border-slate-800 hover:border-indigo-500/40 rounded-xl text-left transition flex items-center gap-3 cursor-pointer group">
+              <span class="text-xl">🏭</span>
+              <div>
+                <div class="text-xs font-bold text-white group-hover:text-indigo-300">Manufacturing & Industry</div>
+                <div class="text-[10px] text-slate-400">Advanced manufacturing plant</div>
+              </div>
+            </button>
+
+            <button onclick="studioApplyPreset('BANKING')" class="p-3 bg-slate-950 hover:bg-indigo-600/20 border border-slate-800 hover:border-indigo-500/40 rounded-xl text-left transition flex items-center gap-3 cursor-pointer group">
+              <span class="text-xl">🏛️</span>
+              <div>
+                <div class="text-xs font-bold text-white group-hover:text-indigo-300">Central Banking & Policy</div>
+                <div class="text-[10px] text-slate-400">Central bank architectural facade</div>
+              </div>
+            </button>
+
+            <button onclick="studioApplyPreset('TECH')" class="p-3 bg-slate-950 hover:bg-indigo-600/20 border border-slate-800 hover:border-indigo-500/40 rounded-xl text-left transition flex items-center gap-3 cursor-pointer group">
+              <span class="text-xl">💻</span>
+              <div>
+                <div class="text-xs font-bold text-white group-hover:text-indigo-300">Semiconductors & AI Hardware</div>
+                <div class="text-[10px] text-slate-400">Silicon microchip wafer</div>
+              </div>
+            </button>
+
+            <button onclick="studioApplyPreset('CORPORATE')" class="p-3 bg-slate-950 hover:bg-indigo-600/20 border border-slate-800 hover:border-indigo-500/40 rounded-xl text-left transition flex items-center gap-3 cursor-pointer group">
+              <span class="text-xl">🏢</span>
+              <div>
+                <div class="text-xs font-bold text-white group-hover:text-indigo-300">Corporate & Headquarters</div>
+                <div class="text-[10px] text-slate-400">Modern glass skyscraper</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
+

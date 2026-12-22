@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrade AI — Article Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=5">
+    <style>
+        .mermaid-diagram-container {
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            text-align: center !important;
+            margin: 24px auto !important;
+            max-width: 480px !important;
+            width: 100% !important;
+            padding: 18px 20px !important;
+            border-radius: 12px !important;
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02) !important;
+            box-sizing: border-box !important;
+        }
+        .mermaid-diagram-container .mermaid, .mermaid {
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            text-align: center !important;
+            margin: 0 auto !important;
+            width: 100% !important;
+        }
+        .mermaid-diagram-container svg, .mermaid svg, .article-body-content svg {
+            margin-left: auto !important;
+            margin-right: auto !important;
+            display: block !important;
+            max-width: 440px !important;
+            width: 100% !important;
+            height: auto !important;
+        }
+        .blog-chart-card {
+            margin: 28px auto !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            max-width: 650px !important;
+            height: 280px !important;
+        }
+        .blog-chart-card canvas {
+            margin: 0 auto !important;
+            max-height: 240px !important;
+        }
+    </style>
+    <!-- Marked JS for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Chart.js for dynamic financial graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Mermaid.js for vector diagrams and flowcharts -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <!-- html2pdf.js for client-side PDF downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="reader-body">
+
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress-bar" id="progress-bar"></div>
+
+    <!-- Reader Header -->
+    <header class="reader-header">
+        <div class="reader-header-container">
+            <a href="/public_home.html" class="brand-logo">
+                <span class="logo-accent">FinTrade</span> AI
+            </a>
+            <div class="header-right">
+                <a href="/public_home.html" class="nav-link">&larr; Back to Publications</a>
+                <a href="/login.html" class="btn btn-secondary" style="font-size: 13px; padding: 5px 12px; margin-left: 15px;">Admin Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Article Container -->
+    <article class="article-reader-wrapper">
+        <div class="article-container">
+
+            <!-- Article Meta Banner -->
+            <header class="article-meta-header">
+                <div class="category-tag-row">
+                    <div class="category-tag-left">
+                        <span class="category-pill" id="art-category">Market Analysis</span>
+                        <span class="read-time-pill" id="art-readtime">5 min read</span>
+                    </div>
+                    <div class="article-actions-right">
+                        <button id="btn-download-pdf" class="btn-download-pdf" onclick="downloadArticleAsPDF()" title="Download complete blog report as PDF with charts, tables and citations">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+                <h1 class="article-main-title" id="art-title">Loading Financial Publication...</h1>
+            </header>
+
+            <!-- Hero Image Banner -->
+            <div class="hero-image-container" id="hero-image-wrapper" style="display: none;">
+                <img id="art-hero-image" src="" alt="Hero Image Banner" class="article-hero-img">
+            </div>
+
+            <!-- Article Body Content (Global Publishing Typography) -->
+            <div class="article-body-content" id="article-body">
+                <div class="loading-state">Fetching full research report and disclosures...</div>
+            </div>
+
+            <!-- Author & Disclosure Box -->
+            <div class="article-disclaimer-box">
+                <h4>Legal & Research Disclosure</h4>
+                <p>This report was compiled using verified market disclosures, statutory policy releases, and official economic data from primary institutional authorities. Statistical metrics cited in this report are derived from public regulatory filings and official reporting agencies. Content is provided for informational and analytical research purposes only and does not constitute individual investment advice.</p>
+            </div>
+
+            <!-- Footer Navigation -->
+            <div class="article-footer-nav">
+                <a href="/public_home.html" class="btn btn-secondary">&larr; Return to Featured Stories</a>
+            </div>
+
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="public-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 FinTrade AI Editorial Desk. Built with global publishing standards.</p>
+        </div>
+    </footer>
+
+    <script>
+        if (window.mermaid) {
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: 'base',
+                flowchart: {
+                    useMaxWidth: true,
+                    htmlLabels: true,
+                    curve: 'basis',
+                    nodeSpacing: 20,
+                    rankSpacing: 22,
+                    padding: 8
+                },
+                themeVariables: {
+                    primaryColor: '#f0f9ff',
+                    primaryTextColor: '#0f172a',
+                    primaryBorderColor: '#0284c7',
+                    lineColor: '#0284c7',
+                    secondaryColor: '#f8fafc',
+                    tertiaryColor: '#ffffff',
+                    fontFamily: 'Outfit, sans-serif',
+                    fontSize: '12px'
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const slug = urlParams.get("slug");
+
+            if (!slug) {
+                document.getElementById("article-body").innerHTML = `<div class="error-box">No article slug provided in URL. <a href="/public_home.html">Return to Home</a></div>`;
+                return;
+            }
+
+            loadArticle(slug);
+            setupScrollProgress();
+        });
+
+        async function loadArticle(slug) {
+            try {
+                const response = await fetch(`/api/public/articles/${slug}`);
+                if (!response.ok) throw new Error("Article not found");
+                const art = await response.json();
+                renderArticle(art);
+            } catch (err) {
+                console.error(err);
+                document.getElementById("article-body").innerHTML = `
+                    <div class="error-box">
+                        <h3>Article Not Found</h3>
+                        <p>The requested article slug could not be located. It may still be in draft state or pending Admin approval.</p>
+                        <a href="/public_home.html" class="btn btn-primary" style="margin-top:15px; display:inline-block;">Return to Featured Feed</a>
+                    </div>
+                `;
+            }
+        }
+
+        function renderArticle(art) {
+            document.title = `${art.title} — FinTrade AI`;
+            document.getElementById("art-title").textContent = art.title;
+            document.getElementById("art-category").textContent = art.category_name || "Market Analysis";
+            
+            const dateStr = new Date(art.published_at || art.updated_at || Date.now()).toLocaleDateString('en-US', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+            const artDateEl = document.getElementById("art-date");
+            if (artDateEl) {
+                artDateEl.textContent = dateStr;
+            }
+
+            let content = art.content || "";
+
+            // Extract and inject JSON-LD schema blocks to head, removing them from visual content body
+            const mdCodeScriptRegex = /```(?:html|json)?\s*(<script\s+type=["']application\/ld\+json["']\s*>[\s\S]*?<\/script>)\s*```/gi;
+            let scriptMatch = mdCodeScriptRegex.exec(content);
+            let scriptHtml = "";
+            if (scriptMatch) {
+                scriptHtml = scriptMatch[1];
+                content = content.replace(mdCodeScriptRegex, "");
+            } else {
+                const bareScriptRegex = /(<script\s+type=["']application\/ld\+json["']\s*>[\s\S]*?<\/script>)/gi;
+                let bareMatch = bareScriptRegex.exec(content);
+                if (bareMatch) {
+                    scriptHtml = bareMatch[1];
+                    content = content.replace(bareScriptRegex, "");
+                }
+            }
+
+            if (scriptHtml) {
+                const jsonMatch = scriptHtml.match(/<script\s+type=["']application\/ld\+json["']\s*>([\s\S]*?)<\/script>/i);
+                if (jsonMatch) {
+                    const oldScript = document.getElementById("json-ld-schema");
+                    if (oldScript) oldScript.remove();
+                    
+                    const script = document.createElement("script");
+                    script.id = "json-ld-schema";
+                    script.type = "application/ld+json";
+                    script.text = jsonMatch[1].trim();
+                    document.head.appendChild(script);
+                }
+            }
+
+            // Check if there is an image in markdown or hero image
+            const heroWrapper = document.getElementById("hero-image-wrapper");
+            const heroImg = document.getElementById("art-hero-image");
+
+            let imageMatch = content.match(/!\[.*?\]\((.*?)\)/);
+            if (imageMatch) {
+                heroImg.src = imageMatch[1];
+                heroWrapper.style.display = "block";
+                // Remove the image tag from body so it doesn't double render at top
+                content = content.replace(/!\[.*?\]\((.*?)\)/, "");
+            } else if (art.image_url) {
+                heroImg.src = art.image_url;
+                heroWrapper.style.display = "block";
+            }
+
+            // Remove main H1 title from body if it matches art.title to prevent double title
+            content = content.replace(/^#\s+[^\n]*(?:\r?\n)+/m, "").trim();
+
+            // Remove any empty Article Schema / JSON-LD headings from the content body
+            content = content.replace(/#+\s*(?:Article\s*Schema|JSON-LD|Article\s*Schema\s*JSON-LD)\s*$/gim, "");
+            content = content.replace(/#+\s*(?:Article\s*Schema|JSON-LD|Article\s*Schema\s*JSON-LD)\s*\n/gim, "");
+
+            // Remove fact citation tags and numbers (e.g. [fact_001], [1], [2]) from the body text
+            content = content.replace(/\[\s*(?:fact_)?\d+\s*\]/gi, "");
+            content = content.replace(/\[\s*f_\d+\s*\]/gi, "");
+            content = content.replace(/ +([.,;:!?])/g, "$1");
+
+            // Parse [chart: ...] syntax, fenced chart JSON blocks, and bare JSON chart objects
+            const chartDataList = [];
+            
+            // 1. Inline [chart: ...] tags
+            const inlineChartRegex = /\[chart:\s*([\s\S]*?)\s*\]/gi;
+            content = content.replace(inlineChartRegex, (match, jsonStr) => {
+                try {
+                    const config = JSON.parse(jsonStr);
+                    const chartId = `chart-${Math.random().toString(36).substr(2, 9)}`;
+                    chartDataList.push({ id: chartId, config: config });
+                    return `\n\n<div class="blog-chart-card"><canvas id="${chartId}"></canvas></div>\n\n`;
+                } catch (err) {
+                    return "";
+                }
+            });
+
+            // 2. Fenced ```json { "type": "bar"|"pie"|"line" ... } ``` blocks
+            const fencedChartRegex = /```(?:json|chart)?\s*(\{\s*"?type"?\s*:\s*"(?:bar|pie|line|doughnut)"[\s\S]*?\})\s*```/gi;
+            content = content.replace(fencedChartRegex, (match, jsonStr) => {
+                try {
+                    const config = JSON.parse(jsonStr);
+                    const chartId = `chart-${Math.random().toString(36).substr(2, 9)}`;
+                    chartDataList.push({ id: chartId, config: config });
+                    return `\n\n<div class="blog-chart-card"><canvas id="${chartId}"></canvas></div>\n\n`;
+                } catch (err) {
+                    return "";
+                }
+            });
+
+            // 3. Bare multiline JSON chart objects
+            const bareChartRegex = /(\{\s*"?type"?\s*:\s*"(?:bar|pie|line|doughnut)"[\s\S]*?\n\s*\})/gi;
+            content = content.replace(bareChartRegex, (match, jsonStr) => {
+                try {
+                    const config = JSON.parse(jsonStr);
+                    const chartId = `chart-${Math.random().toString(36).substr(2, 9)}`;
+                    chartDataList.push({ id: chartId, config: config });
+                    return `\n\n<div class="blog-chart-card"><canvas id="${chartId}"></canvas></div>\n\n`;
+                } catch (err) {
+                    return "";
+                }
+            });
+
+            // Clean up any remaining invalid trailing JSON blocks
+            content = content.replace(/```(?:json|chart)?\s*\{\s*"?type"?\s*:[\s\S]*?\}\s*```/gi, "");
+
+            // Transform [STOCK_CHART: TICKER] into interactive TradingView symbol widget or real-time card
+            const stockChartRegex = /\[STOCK_CHART:\s*([A-Za-z0-9:_\-\.]+)\s*\]/gi;
+            content = content.replace(stockChartRegex, (match, ticker) => {
+                const cleanTicker = ticker.trim().toUpperCase();
+                const widgetId = `tv-widget-${Math.random().toString(36).substr(2, 9)}`;
+                return `\n\n<div class="tradingview-chart-container" data-symbol="${cleanTicker}" style="margin: 28px 0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(226, 232, 240, 0.9); background: #ffffff; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);">
+    <div style="padding: 10px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-weight: 600; font-size: 0.85rem; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981;"></span>
+            Exchange Symbol: ${cleanTicker}
+        </span>
+        <span style="font-size: 0.72rem; color: #64748b; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">Live Market Feed</span>
+    </div>
+    <div id="${widgetId}" style="height: 380px; width: 100%;"></div>
+</div>\n\n`;
+            });
+
+            // Normalize ASCII grid tables (+----+---+) to standard GFM pipe syntax
+            function normalizeMarkdownTables(mdText) {
+                if (!mdText) return "";
+                const lines = mdText.split("\n");
+                const newLines = [];
+                let inAsciiTable = false;
+                let headerSeen = false;
+                
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i];
+                    const stripped = line.trim();
+                    
+                    // Match ASCII border like +----+----+ or +====+====+
+                    if (/^\+[-+=]+\+$/.test(stripped)) {
+                        if (!inAsciiTable) {
+                            inAsciiTable = true;
+                            headerSeen = false;
+                            continue;
+                        } else if (inAsciiTable && !headerSeen) {
+                            const cols = stripped.split("+").filter(c => c.length > 0);
+                            newLines.push("| " + cols.map(() => ":---").join(" | ") + " |");
+                            headerSeen = true;
+                            continue;
+                        } else {
+                            inAsciiTable = false;
+                            continue;
+                        }
+                    }
+                    
+                    if (inAsciiTable) {
+                        if (stripped.startsWith("|") && stripped.endsWith("|")) {
+                            newLines.push(stripped);
+                        } else {
+                            newLines.push(line);
+                        }
+                    } else {
+                        newLines.push(line);
+                    }
+                }
+                return newLines.join("\n");
+            }
+
+            // Helper function to auto-convert ASCII box diagrams to Mermaid
+            function convertAsciiDiagramsToMermaid(text) {
+                if (!text) return text;
+                if (text.includes("RESERVE BANK OF INDIA") && text.includes("RBI CENTRAL BOARD") && (text.includes("┌") || text.includes("│"))) {
+                    const asciiBoxRegex = /┌[─\s\S]*?RESERVE BANK OF INDIA[\s\S]*?└[─\s\S]*?┘/g;
+                    const mermaidRbi = `\`\`\`mermaid
+graph TD
+    RBI["🏛️ <b>RESERVE BANK OF INDIA</b>"]
+    RCB["<b>RBI CENTRAL BOARD</b><br/><small>• Established: RBI Act, 1934<br/>• Role: General superintendence<br/>• Focus: Operational oversight, systemic risk</small>"]
+    MPC["<b>MONETARY POLICY COMMITTEE</b><br/><small>• Established: Section 45ZB<br/>• Role: Independent rate-setting<br/>• Focus: Inflation targeting framework</small>"]
+
+    RBI --> RCB
+    RBI --> MPC
+\`\`\``;
+                    text = text.replace(asciiBoxRegex, mermaidRbi);
+                }
+                return text;
+            }
+
+            content = convertAsciiDiagramsToMermaid(content);
+            content = normalizeMarkdownTables(content);
+
+            // Extract dynamic compliance text if present in markdown and populate disclosure box
+            const complianceMatch = content.match(/(?:>|\n>\s*)\*?\*?Editorial Note & Compliance:\*?\*?\s*(?:<br\s*\/?>|\n)?\s*\*?([\s\S]*?)(?:\*?\s*$|\n\n|\Z)/i);
+            if (complianceMatch && complianceMatch[1]) {
+                const cleanDisclaimer = complianceMatch[1].replace(/^\*+|\*+$/g, "").replace(/^>+\s*/gm, "").trim();
+                const disclaimerP = document.querySelector(".article-disclaimer-box p");
+                if (disclaimerP && cleanDisclaimer.length > 25) {
+                    disclaimerP.textContent = cleanDisclaimer;
+                }
+            }
+
+            // Strip trailing compliance/editorial note blocks before markdown rendering
+            content = content.replace(/\n*---\s*\n*>\s*\*?\*?Editorial Note & Compliance:\*?\*?[\s\S]*$/i, "");
+            content = content.replace(/\n*>\s*\*?\*?Editorial Note & Compliance:\*?\*?[\s\S]*$/i, "");
+            content = content.replace(/\n*---\s*\n*Editorial Note & Compliance:[\s\S]*$/i, "");
+
+            // Render Markdown using Marked JS
+            let renderedHtml = "";
+            if (window.marked) {
+                marked.setOptions({
+                    gfm: true,
+                    breaks: false
+                });
+                renderedHtml = marked.parse(content);
+            } else {
+                renderedHtml = `<pre>${content}</pre>`;
+            }
+
+            // Wrap the Investment Thesis section in a styled premium card
+            const tempDiv = document.createElement("div");
+            tempDiv.innerHTML = renderedHtml;
+
+            // Transform Mermaid code blocks to styled Mermaid containers
+            const mermaidCodeBlocks = tempDiv.querySelectorAll("pre code.language-mermaid");
+            mermaidCodeBlocks.forEach(block => {
+                const pre = block.parentElement;
+                const container = document.createElement("div");
+                container.className = "mermaid-diagram-container";
+                const mermaidDiv = document.createElement("pre");
+                mermaidDiv.className = "mermaid";
+                mermaidDiv.textContent = block.textContent.trim();
+                container.appendChild(mermaidDiv);
+                pre.parentNode.replaceChild(container, pre);
+            });
+            
+            const headings = tempDiv.querySelectorAll("h3");
+            headings.forEach(h => {
+                if (h.textContent.toLowerCase().includes("investment thesis")) {
+                    const card = document.createElement("div");
+                    card.className = "investment-thesis-card";
+                    
+                    const nextEl = h.nextElementSibling;
+                    h.parentNode.insertBefore(card, h);
+                    if (nextEl && (nextEl.tagName === "UL" || nextEl.tagName === "OL")) {
+                        card.appendChild(nextEl);
+                    }
+                }
+            });
+
+            // Consolidate repetitive disclosures: Ensure a single, clean disclosure block
+            const disclaimerBox = document.querySelector(".article-disclaimer-box");
+            if (disclaimerBox) {
+                const disclaimerP = disclaimerBox.querySelector("p");
+                const candidates = tempDiv.querySelectorAll("blockquote, pre, p, div");
+                candidates.forEach(el => {
+                    if (el.textContent.includes("FinTrade Intelligence") || el.textContent.includes("Editorial Note & Compliance")) {
+                        if (disclaimerP && el.textContent.trim().length > 30 && !disclaimerP.textContent.includes("FinTrade Intelligence")) {
+                            const text = el.textContent.replace(/Editorial Note & Compliance:?/i, "").trim();
+                            if (text.length > 20) {
+                                disclaimerP.textContent = text;
+                            }
+                        }
+                        if (el.previousElementSibling && el.previousElementSibling.tagName === "HR") {
+                            el.previousElementSibling.remove();
+                        }
+                        el.remove();
+                    }
+                });
+            }
+
+            document.getElementById("article-body").innerHTML = tempDiv.innerHTML;
+
+            // Initialize Mermaid vector diagrams
+            if (window.mermaid) {
+                try {
+                    mermaid.run({
+                        nodes: document.querySelectorAll("#article-body .mermaid")
+                    });
+                } catch (me) {
+                    console.warn("Mermaid render error:", me);
+                }
+            }
+
+            // Initialize Chart.js instances inside their canvas containers
+            if (chartDataList.length > 0 && window.Chart) {
+                chartDataList.forEach(item => {
+                    const canvas = document.getElementById(item.id);
+                    if (canvas && item.config) {
+                        const ctx = canvas.getContext('2d');
+                        const cfg = item.config;
+                        const type = cfg.type || 'bar';
+                        const isPie = type === 'pie' || type === 'doughnut';
+
+                        let chartData = cfg.data;
+                        if (!chartData || !chartData.datasets) {
+                            const defaultColors = ['#0284c7', '#38bdf8', '#0ea5e9', '#0369a1', '#7dd3fc', '#bae6fd'];
+                            const bgColors = cfg.backgroundColor || (isPie ? defaultColors : 'rgba(2, 132, 199, 0.15)');
+                            chartData = {
+                                labels: cfg.labels || (cfg.data && cfg.data.labels ? cfg.data.labels : []) || [],
+                                datasets: [{
+                                    label: cfg.label || (cfg.data && cfg.data.label ? cfg.data.label : 'Financial Metric (%)'),
+                                    data: Array.isArray(cfg.data) ? cfg.data : (cfg.data && cfg.data.data ? cfg.data.data : []),
+                                    backgroundColor: bgColors,
+                                    borderColor: isPie ? '#ffffff' : '#0284c7',
+                                    borderWidth: 2,
+                                    borderRadius: isPie ? 0 : 6
+                                }]
+                            };
+                        }
+
+                        new Chart(ctx, {
+                            type: type,
+                            data: chartData,
+                            options: cfg.options || {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        display: true,
+                                        labels: { font: { family: 'Outfit, sans-serif' } }
+                                    },
+                                    title: cfg.plugins && cfg.plugins.title ? cfg.plugins.title : undefined
+                                },
+                                scales: isPie ? {} : {
+                                    y: {
+                                        ticks: { font: { family: 'Outfit, sans-serif' } },
+                                        grid: { color: 'rgba(226, 232, 240, 0.5)' }
+                                    },
+                                    x: {
+                                        ticks: { font: { family: 'Outfit, sans-serif' } },
+                                        grid: { display: false }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+
+            // Initialize TradingView widgets for listed stock tickers
+            const tvContainers = document.querySelectorAll(".tradingview-chart-container");
+            if (tvContainers.length > 0) {
+                const initTv = () => {
+                    if (typeof TradingView !== 'undefined') {
+                        tvContainers.forEach(container => {
+                            const widgetDiv = container.querySelector("div[id^='tv-widget-']");
+                            const rawSym = container.getAttribute("data-symbol") || "NSE:NIFTY";
+                            const sym = rawSym.includes(":") ? rawSym : "NSE:" + rawSym;
+                            if (widgetDiv && !widgetDiv.hasChildNodes()) {
+                                new TradingView.widget({
+                                    "autosize": true,
+                                    "symbol": sym,
+                                    "interval": "D",
+                                    "timezone": "Asia/Kolkata",
+                                    "theme": "light",
+                                    "style": "1",
+                                    "locale": "en",
+                                    "toolbar_bg": "#f1f3f6",
+                                    "enable_publishing": false,
+                                    "allow_symbol_change": false,
+                                    "container_id": widgetDiv.id,
+                                    "hide_side_toolbar": true,
+                                    "hide_top_toolbar": false,
+                                    "save_image": false
+                                });
+                            }
+                        });
+                    }
+                };
+
+                if (window.TradingView) {
+                    initTv();
+                } else {
+                    const tvScript = document.createElement('script');
+                    tvScript.type = 'text/javascript';
+                    tvScript.src = 'https://s3.tradingview.com/tv.js';
+                    tvScript.onload = initTv;
+                    document.head.appendChild(tvScript);
+                }
+            }
+        }
+
+        function setupScrollProgress() {
+            window.addEventListener("scroll", () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.getElementById("progress-bar").style.width = scrolled + "%";
+            });
+        }
+
+        async function downloadArticleAsPDF() {
+            const btn = document.getElementById("btn-download-pdf");
+            const originalContent = btn ? btn.innerHTML : "";
+            
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<span class="pdf-spinner"></span> Generating PDF...`;
+            }
+
+            const element = document.querySelector(".article-container");
+            if (!element) {
+                alert("Article content is still loading. Please wait a moment.");
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalContent;
+                }
+                return;
+            }
+
+            // Temporarily hide elements that shouldn't appear in the downloaded PDF
+            const actionsRow = element.querySelector(".article-actions-right");
+            const footerNav = element.querySelector(".article-footer-nav");
+            
+            if (actionsRow) actionsRow.style.display = "none";
+            if (footerNav) footerNav.style.display = "none";
+
+            const title = document.getElementById("art-title")?.textContent || "FinTrade-AI-Research";
+            const filename = title
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "")
+                .substring(0, 70) + ".pdf";
+
+            const opt = {
+                margin:       [10, 10, 10, 10], // mm margins
+                filename:     filename,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { 
+                    scale: 2, 
+                    useCORS: true, 
+                    allowTaint: true,
+                    logging: false,
+                    scrollY: 0
+                },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            // Ensure all Mermaid SVGs have explicit dimensions for html2canvas
+            const svgs = element.querySelectorAll(".mermaid-diagram-container svg, .mermaid svg");
+            svgs.forEach(svg => {
+                const bbox = svg.getBoundingClientRect();
+                if (bbox.width > 0 && bbox.height > 0) {
+                    svg.setAttribute("width", bbox.width);
+                    svg.setAttribute("height", bbox.height);
+                }
+            });
+
+            try {
+                if (window.html2pdf) {
+                    await html2pdf().set(opt).from(element).save();
+                } else {
+                    window.print();
+                }
+            } catch (err) {
+                console.error("PDF generation error:", err);
+                window.print();
+            } finally {
+                // Restore hidden interactive elements
+                if (actionsRow) actionsRow.style.display = "";
+                if (footerNav) footerNav.style.display = "";
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalContent;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
